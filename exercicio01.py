@@ -1,28 +1,23 @@
 senha_do_usuario = input("Digite sua senha: ")
-letra_maiuscula = 0
-digito = 0
+tem_tamanho = len(senha_do_usuario) >= 8
+letra_maiuscula = False
+digito = False
 
-
-if len(senha_do_usuario) < 8:
-    print("A senha deve ter pelo menos 8 caracteres.")
 
 for caractere in senha_do_usuario:
     if caractere.isupper():
-        letra_maiuscula += 1
+        letra_maiuscula = True
+    elif caractere.isdigit():
+        digito = True
 
-if letra_maiuscula == 0:
-    print("A senha deve conter pelo menos uma letra maiúscula.")
-
-for caractere in senha_do_usuario:
-    if caractere.isdigit():
-        digito += 1
-
-if digito == 0:
-    print("A senha deve conter pelo menos um dígito.")
-
-
-if len(senha_do_usuario) >= 8 and letra_maiuscula > 0 and digito > 0:
-    print("Senha forte.")
+if tem_tamanho and letra_maiuscula and digito:
+    print("senha forte")
 else:
-    print("senha fraca.")
-    
+    print("senha fraca")
+    if not tem_tamanho:
+        print("A senha deve ter pelo menos 8 caracteres.")
+    if not letra_maiuscula:
+        print("A senha deve conter pelo menos uma letra maiúscula.")
+    if not digito:
+        print("A senha deve conter pelo menos um dígito.")
+        
