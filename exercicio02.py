@@ -13,3 +13,5 @@ while tentativas < 3:
         tentativas += 1
         print("Usuário ou senha incorretos. Tente novamente.")
         print(f"Tentativas restantes: {3 - tentativas}")
+else: 
+    print("Número máximo de tentativas atingido. Acesso negado.")
